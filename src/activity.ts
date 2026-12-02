@@ -26,7 +26,7 @@ function summaryLine(turn: Row): string | null {
   return line ? truncate(line, 120) : null;
 }
 
-const newestFirst = (turns: Row[]) => [...turns].sort((a, b) => b.last_activity_at.localeCompare(a.last_activity_at));
+const newestFirst = (turns: Row[]) => [...turns].sort((a, b) => b.last_activity_at.localeCompare(a.last_activity_at) || b.started_at.localeCompare(a.started_at));
 
 function groupBy<T>(items: T[], key: (item: T) => string | number): T[][] {
   const groups = new Map<string | number, T[]>();

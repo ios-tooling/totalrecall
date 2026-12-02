@@ -112,6 +112,16 @@ describe("turn lifecycle", () => {
     expect(await env.DB.prepare("SELECT state, end_reason, turn_id FROM turns WHERE session_key = ?").bind(failed).first()).toEqual({ state: "failed", end_reason: "rate limited", turn_id: "codex-turn-1" });
   });
 
+  it("reports a session as working when a mid-turn prompt supersedes its turn", async () => {
+    const repo = uniqueRepo("midturn");
+    const key = sessionKey();
+    const cwd = "/Users/ben/dev/midturn";
+    await hook({ event: "UserPromptSubmit", repo, at: minutesAgo(5) }, { session_id: key, cwd, prompt: "first" });
+    await hook({ event: "UserPromptSubmit", repo, at: minutesAgo(4) }, { session_id: key, cwd, prompt: "second" });
+
+    expect((await activity(repo)).repos[0]!.sessions[0]).toMatchObject({ sessionKey: key, state: "working", running: true, turns: 2 });
+  });
+
   it("reports stale dirty checkouts and treats silent working turns as idle", async () => {
     const repo = uniqueRepo("stale");
     const cwd = "/Users/ben/dev/stale";
