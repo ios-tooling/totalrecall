@@ -12,7 +12,7 @@ const RECENT_ENTRIES = 5;
 export async function buildSessionContext(db: D1Database, project: Project, session: Session): Promise<string> {
   const parts = [
     `Total Recall opened session \`${session.session_id}\` for ${project.repo_url}. Do not call \`start_session\`. ` +
-      "Record progress with `log_work`, call `update_status` when the project's state changes, and finish with `end_session`. " +
+      "Hooks record the session and its turns; you do not need to log work or end the session. Call `update_status` when the project's state changes. " +
       "When the user corrects you or states a lasting preference or decision, save it with `remember`.",
   ];
 

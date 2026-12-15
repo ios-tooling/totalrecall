@@ -37,6 +37,7 @@ describe("session start hook", () => {
     const opened = context.match(/opened session `([^`]+)`/)![1]!;
     expect(opened).toMatch(/_claude(-\d+)?$/);
     expect(context).toContain(`for ${repo}. Do not call \`start_session\``);
+    expect(context).not.toMatch(/log_work|end_session/);
     expect(context).toContain("[preference, ");
     expect(context).toContain("Run the importer with --dry-run first.");
     expect(context).toContain("## Current status\n\nImporter half done.");

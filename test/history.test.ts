@@ -33,6 +33,11 @@ describe("history tools", () => {
     );
   });
 
+  it("does not ask agents to log work or end the session", () => {
+    expect(client.getInstructions()).toContain("start_session");
+    expect(client.getInstructions()).not.toMatch(/log_work|end_session/);
+  });
+
   it("records a session from start to end", async () => {
     const repoURL = uniqueRepo("flow");
     const started = await call(client, "start_session", { repoURL, agentName: "claude", model: "claude-opus-5" });
